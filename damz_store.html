@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d1a">
+  <title>DAMZ STORE — Toko Produk Digital</title>
+  <style>
+    :root {
+      --bg:#080d1a; --panel:#111a2d; --panel2:#17243b;
+      --blue:#1768f5; --blue2:#2d7cff; --text:#f7f9ff;
+      --muted:#9aa8bf; --border:rgba(160,180,220,.14);
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      margin:0; background:var(--bg); color:var(--text);
+      font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+    }
+    a { color:inherit; text-decoration:none; }
+    .topbar {
+      min-height:76px; padding:17px max(5%,calc((100% - 1180px)/2));
+      display:flex; align-items:center; justify-content:space-between;
+      border-bottom:1px solid var(--border); background:#0b1222;
+    }
+    .brand { font-size:25px; font-weight:900; letter-spacing:-.8px; }
+    .brand span { color:var(--blue2); }
+    .nav { color:#c3cce0; font-size:15px; }
+    main { width:min(1180px,90%); margin:46px auto 80px; }
+    .hero {
+      position:relative; overflow:hidden; isolation:isolate;
+      min-height:410px; padding:clamp(30px,6vw,65px); border-radius:30px;
+      background:radial-gradient(circle at 78% 25%,#2583ff 0,transparent 38%),
+                 linear-gradient(120deg,#123b91,#0863f5 55%,#102f7b);
+    }
+    .hero::after {
+      content:"DAMZ"; position:absolute; z-index:-1; right:18px; bottom:-55px;
+      font-size:clamp(100px,22vw,235px); line-height:1; font-weight:1000;
+      color:rgba(255,255,255,.07); letter-spacing:-10px;
+    }
+    .pill {
+      display:inline-block; padding:10px 17px; border-radius:30px;
+      background:rgba(255,255,255,.15); font-size:14px; font-weight:700;
+    }
+    h1 { font-size:clamp(36px,5vw,54px); line-height:1.08; margin:28px 0 20px; }
+    .hero p { max-width:570px; color:#e0eaff; font-size:18px; line-height:1.8; margin:0 0 28px; }
+    .primary {
+      display:inline-block; background:white; color:#1768df; border-radius:14px;
+      padding:16px 24px; font-weight:800; font-size:17px; transition:.2s;
+    }
+    .primary:hover { transform:translateY(-3px); box-shadow:0 12px 28px #061c5080; }
+    .section-head { margin:72px 0 27px; }
+    .section-head h2 { font-size:32px; margin:0 0 10px; }
+    .section-head p { color:var(--muted); margin:0; font-size:17px; }
+    .search {
+      width:100%; padding:18px 20px; border-radius:15px;
+      background:#121c30; border:1px solid var(--border); color:white;
+      font-size:16px; outline:none; margin-bottom:22px;
+    }
+    .search:focus { border-color:#367eff; box-shadow:0 0 0 3px #1768f533; }
+    .filters { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:36px; }
+    .filter {
+      cursor:pointer; border:1px solid var(--border); color:#c6d0e2;
+      background:#121c30; border-radius:28px; padding:12px 22px; font-size:15px;
+    }
+    .filter.active { background:var(--blue); color:white; border-color:var(--blue); }
+    .products { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:23px; }
+    .card {
+      overflow:hidden; border:1px solid var(--border); border-radius:21px;
+      background:var(--panel); transition:transform .2s,border-color .2s;
+    }
+    .card:hover { transform:translateY(-5px); border-color:#347cff88; }
+    .product-art {
+      min-height:185px; display:grid; place-items:center; text-align:center;
+      padding:24px; background:radial-gradient(circle at 75% 20%,#287cff,transparent 45%),
+      linear-gradient(135deg,#123a8e,#0865e9);
+    }
+    .product-art span {
+      display:inline-block; padding:18px 25px; border-radius:18px;
+      background:#ffffff20; border:1px solid #ffffff20;
+      font-size:27px; font-weight:900; letter-spacing:2px;
+    }
+    .product-info { padding:21px; }
+    .tag { color:#78aaff; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:1px; }
+    .product-info h3 { font-size:19px; margin:9px 0; }
+    .description { color:var(--muted); font-size:14px; line-height:1.6; min-height:44px; }
+    .bottom { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:20px; }
+    .price { font-size:18px; font-weight:900; }
+    .buy {
+      border:0; cursor:pointer; border-radius:11px; padding:11px 15px;
+      color:white; background:var(--blue); font-weight:800;
+    }
+    .buy:hover { background:var(--blue2); }
+    .empty { color:var(--muted); grid-column:1/-1; padding:35px; text-align:center; }
+    .whatsapp {
+      position:fixed; right:25px; bottom:25px; z-index:5;
+      background:#16c875; color:white; border-radius:40px;
+      padding:17px 23px; font-weight:900; box-shadow:0 8px 25px #0006;
+    }
+    footer { border-top:1px solid var(--border); color:var(--muted); text-align:center; padding:28px 15px; font-size:14px; }
+    @media(max-width:800px) {
+      main { width:90%; margin-top:30px; }
+      .hero { min-height:0; border-radius:25px; }
+      .products { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+      .product-art { min-height:155px; }
+    }
+    @media(max-width:540px) {
+      .topbar { min-height:65px; padding:16px 5%; }
+      .brand { font-size:21px; }
+      main { margin-top:27px; }
+      .hero { padding:30px 24px; }
+      .hero p { font-size:16px; }
+      .section-head { margin-top:54px; }
+      .section-head h2 { font-size:27px; }
+      .products { grid-template-columns:1fr; }
+      .product-art { min-height:175px; }
+      .whatsapp { right:15px; bottom:15px; padding:14px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">DAMZ<span>STORE</span></a>
+    <a class="nav" href="#">Beranda</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="pill">✦ DIGITAL PRODUCT STORE</span>
+      <h1>Welcome to<br>DAMZ STORE</h1>
+      <p>Temukan berbagai kebutuhan digital dengan harga terjangkau. Murah, mudah, dan terpercaya.</p>
+      <a class="primary" href="#produk">Belanja Sekarang →</a>
+    </section>
+
+    <section id="produk">
+      <div class="section-head">
+        <h2>Explore Products</h2>
+        <p>Temukan produk digital favoritmu.</p>
+      </div>
+      <input class="search" id="search" type="search" placeholder="🔎 Cari produk yang kamu inginkan...">
+      <div class="filters">
+        <button class="filter active" data-category="Semua">Semua</button>
+        <button class="filter" data-category="Editing">Editing</button>
+        <button class="filter" data-category="Digital">Digital</button>
+      </div>
+      <div class="products" id="products"></div>
+    </section>
+  </main>
+
+  <a class="whatsapp" id="waContact" href="#" target="_blank" rel="noopener">WhatsApp ↗</a>
+  <footer>© 2026 DAMZ STORE. All rights reserved.</footer>
+
+  <script>
+    // Nomor WhatsApp tujuan: 857-6398-7503 (format internasional Indonesia: 6285763987503)
+    const nomorWhatsApp = "6285763987503";
+
+    // Edit nama, kategori, harga, deskripsi, dan label produk di bagian ini.
+    const daftarProduk = [
+      { nama:"Alight Motion Premium", kategori:"Editing", harga:"Rp15.000", deskripsi:"Fitur editing untuk kebutuhan kreatif.", label:"AM PRO" },
+      { nama:"Preset Lightroom", kategori:"Editing", harga:"Rp10.000", deskripsi:"Preset untuk mengolah dan mempercantik foto.", label:"PRESET" },
+      { nama:"Template Video", kategori:"Editing", harga:"Rp12.000", deskripsi:"Template untuk membantu proses editing video.", label:"TEMPLATE" },
+      { nama:"E-Book Digital", kategori:"Digital", harga:"Rp8.000", deskripsi:"Bacaan digital yang praktis dan mudah diakses.", label:"E-BOOK" },
+      { nama:"Paket Desain", kategori:"Digital", harga:"Rp20.000", deskripsi:"Aset desain digital untuk berbagai kebutuhan.", label:"DESIGN" },
+      { nama:"Font Bundle", kategori:"Digital", harga:"Rp9.000", deskripsi:"Koleksi font untuk proyek desain kamu.", label:"FONTS" }
+    ];
+
+    let kategoriAktif = "Semua";
+    const productsEl = document.getElementById("products");
+    const searchEl = document.getElementById("search");
+
+    function renderProduk() {
+      const kata = searchEl.value.toLowerCase().trim();
+      const hasil = daftarProduk.filter(p =>
+        (kategoriAktif === "Semua" || p.kategori === kategoriAktif) &&
+        (p.nama.toLowerCase().includes(kata) || p.deskripsi.toLowerCase().includes(kata))
+      );
+
+      if (!hasil.length) {
+        productsEl.innerHTML = '<div class="empty">Produk tidak ditemukan.</div>';
+        return;
+      }
+
+      productsEl.innerHTML = hasil.map(p => `
+        <article class="card">
+          <div class="product-art"><span>${p.label}</span></div>
+          <div class="product-info">
+            <div class="tag">${p.kategori}</div>
+            <h3>${p.nama}</h3>
+            <div class="description">${p.deskripsi}</div>
+            <div class="bottom">
+              <div class="price">${p.harga}</div>
+              <button class="buy" data-product="${p.nama}">Beli</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      document.querySelectorAll(".buy").forEach(button => {
+        button.addEventListener("click", () => {
+          const nama = button.dataset.product;
+          const pesan = `Halo DAMZ STORE, saya ingin membeli ${nama}. Apakah masih tersedia?`;
+          window.open(`https://wa.me/${nomorWhatsApp}?text=${encodeURIComponent(pesan)}`, "_blank");
+        });
+      });
+    }
+
+    document.querySelectorAll(".filter").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelector(".filter.active").classList.remove("active");
+        button.classList.add("active");
+        kategoriAktif = button.dataset.category;
+        renderProduk();
+      });
+    });
+
+    searchEl.addEventListener("input", renderProduk);
+    document.getElementById("waContact").href = `https://wa.me/${nomorWhatsApp}`;
+    renderProduk();
+  </script>
+</body>
+</html>
